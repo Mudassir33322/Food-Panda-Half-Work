@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | foodpanda | food and more, delivered</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="images/icon.webp" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="main-header">
+        <!-- Top Row: Logo, Address, Auth -->
+        <div class="nav-top">
+            <div class="nav-container top-row-flex">
+                <div class="nav-left">
+                    <a href="index.html" class="brand-logo">
+                        <img src="./images/icon.webp" alt="FoodPanda" class="panda-logo-img">
+                        <span class="brand-text">foodpanda</span>
+                    </a>
+                </div>
+
+                <div class="nav-middle">
+                    <div class="location-display">
+                        <i class="fa-solid fa-location-dot" style="color: #D70F64;"></i>
+                        <span class="address-text">Service Road W, Islamabad, Pakistan</span>
+                    </div>
+                </div>
+
+                <div class="nav-right">
+                    <button class="btn-login-outline">Log in</button>
+                    <button class="btn-signup-pink">Sign up for free delivery</button>
+                    <div class="lang-selector">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>EN</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+
+                        <!-- Dropdown Menu -->
+                        <div class="lang-dropdown-menu">
+                            <div class="lang-item active">English</div>
+                            <div class="lang-item">Urdu</div>
+                        </div>
+                    </div>
+                    <div class="cart-icon-circle active" id="cart-btn">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Row: Navigation Tabs -->
+        <div class="nav-bottom">
+            <div class="nav-container bottom-row-flex">
+                <a href="#" class="nav-tab active">
+                    <i class="fa-solid fa-bicycle"></i> Delivery
+                </a>
+                <a href="#" class="nav-tab">
+                    <i class="fa-solid fa-person-walking"></i> Pick-up
+                </a>
+                <a href="#" class="nav-tab">
+                    <i class="fa-solid fa-bag-shopping"></i> pandamart
+                </a>
+                <a href="#" class="nav-tab">
+                    <i class="fa-solid fa-store"></i> Shops
+                </a>
+                <a href="#" class="nav-tab">
+                    <i class="fa-solid fa-utensils"></i> Caterers
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section / Listing Header -->
+    <section class="listing-header" style="background: white; padding: 20px 0; border-bottom: 1px solid #eee;">
+        <div class="nav-container">
+            <!-- Search Trigger Bar -->
+            <div class="search-trigger-bar" id="search-trigger">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span class="search-placeholder-text">Search for restaurants, cuisines, or dishes</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="nav-container" style="margin: 25px auto;">
+        <div class="quick-actions">
+            <button class="action-btn">
+                <i class="fas fa-percent"></i>
+                <span>Best Deals</span>
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-bolt"></i>
+                <span>Fast Delivery</span>
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-leaf"></i>
+                <span>Healthy</span>
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-utensils"></i>
+                <span>Top Rated</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Search Modal Popup -->
+    <div class="search-modal-overlay" id="search-modal">
+        <div class="search-modal-content">
+            <div class="search-header-row">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon-active"></i>
+                    <input type="text" id="main-search-input" placeholder="Search for restaurants, cuisines, or dishes"
+                        autofocus>
+                </div>
+                <button class="close-search-btn" id="close-search-btn">Cancel</button>
+            </div>
+
+            <div class="search-body">
+                <h4 style="color: #333; margin-bottom: 15px;">Recent / Popular</h4>
+                <div class="search-results-list" id="search-results-list">
+                    <div class="empty-search-state">
+                        <i class="fa-solid fa-utensils"></i>
+                        <p>Start typing to find food...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-container" style="margin-top: 20px; display: flex; gap: 30px; align-items: flex-start;">
+
+        <!-- Sidebar Filters -->
+        <aside class="sidebar" style="width: 260px; flex-shrink: 0; position: sticky; top: 140px;">
+            <div class="filter-group">
+                <div class="filter-header">
+                    <i class="fas fa-sort-amount-down"></i> Sort by
+                </div>
+                <div class="filter-option active">
+                    <span>Relevance</span>
+                    <input type="radio" name="sort" value="relevance" checked>
+                </div>
+                <div class="filter-option">
+                    <span>Fastest delivery</span>
+                    <input type="radio" name="sort" value="fastest">
+                </div>
+                <div class="filter-option">
+                    <span>Top Rated</span>
+                    <input type="radio" name="sort" value="rating">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-header">Quick Filters</div>
+                <div class="filter-option">
+                    <span>Free delivery</span>
+                    <input type="checkbox">
+                </div>
+                <div class="filter-option">
+                    <span>Open now</span>
+                    <input type="checkbox" checked>
+                </div>
+                <div class="filter-option">
+                    <span>Deals</span>
+                    <input type="checkbox">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-header">Price Range</div>
+                <div class="price-range">
+                    <button class="price-btn" data-price="1">$</button>
+                    <button class="price-btn active" data-price="2">$$</button>
+                    <button class="price-btn" data-price="3">$$$</button>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-header">Cuisines</div>
+                <div class="filter-option">
+                    <span>Pakistani</span>
+                    <input type="checkbox">
+                </div>
+                <div class="filter-option">
+                    <span>Fast Food</span>
+                    <input type="checkbox" checked>
+                </div>
+                <div class="filter-option">
+                    <span>Chinese</span>
+                    <input type="checkbox">
+                </div>
+                <div class="filter-option">
+                    <span>Italian</span>
+                    <input type="checkbox">
+                </div>
+                <div class="filter-option">
+                    <span>Desserts</span>
+                    <input type="checkbox">
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Content: Carousel + Grid -->
+        <section class="content-area" style="flex-grow: 1;">
+
+            <!-- Featured Section -->
+            <div class="featured-section">
+                <div class="featured-header">
+                    <h2 style="font-size: 22px; color: #333; margin: 0;">🔥 Today's Specials</h2>
+                    <button class="see-all-btn">See All</button>
+                </div>
+                <div class="carousel-container" id="featured-carousel">
+                    <!-- Featured items will be injected here -->
+                </div>
+            </div>
+
+            <!-- Top Brands Carousel -->
+            <div class="brands-section">
+                <h3 style="font-size: 20px; color: #333; margin-bottom: 15px;">Top Brands</h3>
+                <div class="carousel-container" id="brands-carousel">
+                    <!-- Brands injected by JS -->
+                </div>
+            </div>
+
+            <!-- Restaurant Grid -->
+            <div class="grid-header"
+                style="display: flex; justify-content: space-between; align-items: center; margin: 30px 0 20px;">
+                <h2 style="font-size: 24px; margin: 0;">All Restaurants</h2>
+                <span class="restaurant-count" id="restaurant-count">12 restaurants</span>
+            </div>
+            <div class="restaurant-grid" id="restaurant-grid">
+                <!-- Cards injected by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-sidebar-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart" id="close-cart">&times;</button>
+        </div>
+        <div class="cart-body" id="cart-body">
+            <!-- Items injected by JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">Rs. 0</span>
+            </div>
+            <div class="cart-total-row" style="color: #666; font-size: 14px;">
+                <span>Delivery Fee</span>
+                <span>Rs. 150</span>
+            </div>
+            <div class="cart-total-row" style="border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px;">
+                <span style="font-weight: 700;">Total</span>
+                <span style="font-weight: 700;" id="cart-total">Rs. 0</span>
+            </div>
+            <button class="checkout-btn" id="checkout-btn" disabled>Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="nav-container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>foodpanda</h4>
+                    <p style="color: #aaa; margin-top: 10px; font-size: 14px;">Delivering happiness to your doorstep</p>
+                </div>
+                <div class="footer-col">
+                    <a href="#">Press</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Terms and conditions</a>
+                </div>
+                <div class="footer-col">
+                    <a href="#">Privacy policy</a>
+                    <a href="#">Security</a>
+                    <a href="#">Partner with us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Download Our App</h4>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button
+                            style="background: #333; color: white; border: none; padding: 8px 12px; border-radius: 6px; font-size: 12px;">
+                            <i class="fab fa-apple"></i> App Store
+                        </button>
+                        <button
+                            style="background: #333; color: white; border: none; padding: 8px 12px; border-radius: 6px; font-size: 12px;">
+                            <i class="fab fa-google-play"></i> Play Store
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #333; color: #999; font-size: 14px;">
+                © 2024 foodpanda. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <script src="./js/app.js"></script>
+
+</body>
+
+</html>
